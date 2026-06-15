@@ -1,0 +1,62 @@
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between mb-3">
+    <h3>Data User Login</h3>
+
+    <a routerLink="/add" class="btn btn-primary">
+      Tambah User
+    </a>
+  </div>
+
+  <table class="table table-bordered table-striped">
+
+    <thead>
+      <tr>
+        <th>Kode User</th>
+        <th>Username</th>
+        <th>Nama</th>
+        <th>Hak Akses</th>
+        <th>Klinik</th>
+        <th>Cabang</th>
+        <th width="180">Aksi</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let user of users">
+
+        <td>{{ user.kduser }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.nama }}</td>
+        <td>{{ user.hakakses }}</td>
+        <td>{{ user.kdklinik }}</td>
+        <td>{{ user.kdcabang }}</td>
+
+        <td>
+
+          <a
+            [routerLink]="['/edit', user.kduser]"
+            class="btn btn-warning btn-sm me-2">
+
+            Edit
+
+          </a>
+
+          <button
+            class="btn btn-danger btn-sm"
+            (click)="deleteUser(user.kduser)">
+
+            Delete
+
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
